@@ -207,3 +207,7 @@ cd lib
 touch greet.sh
 <git add lib/greet.sh>
 <git commmit -m "Add greet function>
+
+(iii) update hello.sh file , stage and commit:
+<git add hello.sh>
+<git commit -am "added greet function>
