@@ -2,39 +2,58 @@
 This project is all about building git skills through short tasks that are to completed.Git is a powerful and widely used tool for tracking changes in your projects, collaborating with others, and ensuring the integrity of your code.
 
 ## SETTING UP GIT
-installing :
-<sudo apt install git -all>
 
-<git config user.name>
+sudo apt install git -all
 
-<git config user.email>
+# configuration
+
+git config --global user.name "aloduor" 
+
+git config --global user.email "alphonceoyunga@outlook.com
+
+mkdir work
+
+cd work
+
+mkdir hello
 
 ## Git Initialize
-The initialize command sets your repository into a Git repository, thus allowing changes to be tracked, creating branches and saving versions of the project.
 
-<git init> 
+cd hello
+
+touch hello.sh
+
+Inserted the "echo "Hello, World""
+
+git init 
 
 ## Git commits to commit 
-staging changes using the git tool is quite as it comes with certain commands
+staging changes using the git tool is quite as it comes with certain commands.
+ 
 
 # checking status of your repository
-<git status>
+
+git status
+
+change the content in hello.sh file
 
 # adding unstage files
-<git add filename>
+
+git add hello.sh
 
 # commiting changes 
-<git commit -m>
+
+git commit -m "Added hello.sh"
 
 # Unstaging files
-Incase you are at a mistake after staging a file you could all use Gits way of unstaging files 
 
-<git restore --staged filname>
+git restore --staged hello.sh
 
 # Interactive Patching
-This is a small CLI application which intelligently divides unstaged changes into hunks.
 
-<git add -p>
+change the content in the hello.sh file
+
+git add -p hello.sh
 
 y - stage this hunk
 
@@ -63,34 +82,36 @@ e - manually edit the current hunk
 ? - print hel
 
 # Unstaging a patch
+
 Oops! you made a mistake and need to unstage the patch you just staged , don't worry git has a command that does just that.
 
-<git reset or restore -p filename>
+git reset or restore -p filename
 
 ## History
 
-# showing full history of working 
- <git log>
+# showing full history of work
 
- # Oneline History
- This option is a shorthand for --pretty=oneline --abbrev-commit used together. It takes each commits and prints it on a single , which is useful for if you're looking for a lot of commits
-Show only the last n commits.
+ git log
 
- <git log --oneline>
+# Oneline History
 
- # controlled history
+This option is a shorthand for --pretty=oneline --abbrev-commit used together. It takes each commits and prints it on a single , which is useful for if you're looking for a lot of commits
+
+git log --oneline
+
+# controlled history
+
 This shows the last n commits.
 
- <git log -n 2>
+ git log -n 2
 
  The --since flag shows the limit to those made in the specified date .
 
- <git log --since "5 mins ago">
+ git log --since "5 mins ago"
 
 # personalized format
-This uses a format specifies to show what modifications by the author or committer with the SHA of the commit.
 
-<git log --graph --pretty=format:'%h %ad | %s%d [%an]' --date=short>
+git log --graph --pretty=format:'%h %ad | %s%d [%an]' --date=short
 
 ## Check it out
 
@@ -98,216 +119,263 @@ This uses a format specifies to show what modifications by the author or committ
 
 reset to first commmit.
 
-<git checkout HEAD~0>
+git checkout HEAD~0
 
 # Restore Second Recent snapshot
 
-revert to the second most recent snapshot.
-
-<git checkout HEAD~1>
+git checkout HEAD~1
 
 # Return to Latest Version
 
-revert to the latest version of the hello.sh file.
-
-<git checkout master>
+git checkout master
 
 ## TAG me 
 
 # Referencing Current Version
 
-tagging the current version of the repository as v1.
-
-<git tag v1>
+git tag v1
 
 # Tagging Previous Version
 
-tagging the previous version prior to the current version without using commit hashes to navigate through history.
-
-<git tag v1-beta HEAD~1>
+git tag v1-beta HEAD~1
 
 # Listing Tags
-Displaying a list of the present tags in the respository.
 
-<git tag>
+git tag
 
 # Navigating tags
 
-to navigate through different versions.
 
-<git checkout v1>
+git checkout v1
 
-<git chekout v1-beta>
+git chekout v1-beta
 
-<git checkout main>
+git checkout main
 
-# Changed your mind?
+## Changed your mind?
 
 # Reverting Changes
-(i) undo Unstaged changes: 
-<git checkout -- hello.sh>
 
-(ii) undo staged changes.
+add the bad comment into the hello.sh file
 
-<git reset HEAD hello.sh>
+git checkout -- hello.sh
 
-followed by <git checkout -- hello.sh>
+# Staging and cleaning
 
-(iii) Revert committed change:
-<git revert HEAD --no-edit>
+introduce unwanted changes to the hello.sh file
+
+git add hello.sh - stage the chnages
+
+git reset HEAD hello.sh or (git restore --staged hello.sh)
+
+followed by git checkout -- hello.sh
+
+# Revert committed change
+
+add changes to the hello.sh file
+
+git add hello.sh -stage changes 
+
+git commit -m "" - commit stages 
+
+git revert HEAD --no-edit
+
+cat hello.sh - confirm the file
 
 # Tagging and Removing commits
 
-(i) tag current state before deleting:
-<git tag oops>
+# tag current state before deleting
 
-(ii) delete commits made after v1 and ensure head points to v1.
+git tag oops
 
-<git reset --hard v1>
+# delete commits made after v1 and ensure head points to v1.
+
+git reset --hard v1
 
 # Displaying Logs with deleted commits 
 
-(i)showing deleted logs,focusing particularly on the commit tagged oops.
+# showing deleted logs,focusing particularly on the commit tagged oops.
 
-<git reflog>
+git reflog
 
 # Cleaning Unreferenced Commits
-(i)Ensure that unreferenced commits are deleted, no logs for the commits should be seen.
 
-<git tag -d oops>
+# Ensure that unreferenced commits are deleted, no logs for the commits should be seen.
 
-(ii)Expire all reflogs after deleting oops tag.
+git tag -d oops
 
-<git reflog expire --expire=now --all>
+# Expire all reflogs after deleting oops tag
 
-(iii)Garbage collect.
+git reflog expire --expire=now --all
 
-<git gc --prune=now --aggressive>
+# Garbage collection.
+
+git gc --prune=now --aggressive
 
 # Author Information
 
-<git add hello.sh>
+add author comment to hello.sh
 
-<git commit --amend>
+git add hello.sh
+
+git commit -m "Added author information"
+
+add author email to comment 
+
+git commit --amend --no-edit
 
 ## Move it
 
-(i)Moving hello.sh.
+# Moving hello.sh.
 
-<mkdir lib >
+mkdir lib 
 
-<git mv hello.sh lib/>
+git mv hello.sh lib/
 
-<git commit -m "moved hello.sh ito lib directory">
+git commit -m "moved hello.sh ito lib directory" 
 
-(ii)creating a makefile.
+# creating a makefile
 
-<touch Makefile>
+touch Makefile
 
-<git add makefile>
+git add makefile - stage changes 
 
-<git commit -m "added make file">
+git commit -m "added make file" - commit changes
+
 
 ## blobs, trees and commits
+
 Git Internals
+
 cd .git/
-.git Directory
 
-objects/ → stores blobs, trees, commits
+blobs - the  binary large objects refer to the cotents in a file at a particular point of time.
 
-commits - snapshots and metadata
+trees - represents the directory(folder) at a particular point of time.
 
-blobs - file contents
+objects/ → stores blobs, trees, commits. This is the core storage area of all the data that makes up a repository
 
-tree - directory listing
+commits - snapshots and metadata. This is essentially a record of changes.
 
-refs/ → branch & tag pointers
+refs/ → branch & tag pointers.  these are lightweight names that tell Git which commit a branch, tag, or remote is pointing to.
 
-HEAD → current branch pointer
+HEAD → current branch pointer. This a symbolic refernce to the current branch's latest commit
 
-config → repo configuration
+config → repo configuration. this is how Git stores configuration settings for your repository, user, or system. It controls Git’s behavior, identity, and preferences
 
 Inspect Objects.
 
-<git cat-file -t HEAD>
+# getting latest object hash 
 
-<git cat-file -p HEAD>
+git rev-pasre HEAD
 
-<git ls-tree HEAD>
+# show  the object type 
 
-<git ls-tree HEAD:lib>
+git cat-file -t HEAD
 
-<git cat-file -p HEAD:lib/hello.sh>
+# pretty-print the content
+
+git cat-file -p HEAD
+
+# Dumping Directory tree
+
+git ls-tree HEAD
+
+git ls-tree HEAD:lib
+
+git cat-file -p HEAD:lib/hello.sh
 
 ## Branching
 
 # creating and switching into a new branch
-(i) Creating a local branch: 
-<git checkout -b greet> or <git switch -c greet>
 
-(ii) create a greet.sh file in lib directory:
-cd lib 
+git checkout -b greet or git switch -c greet
+
+# create a greet.sh file in lib directory
+
+cd lib
+
 touch greet.sh
-<git add lib/greet.sh>
-<git commmit -m "Add greet function>
 
-(iii) update hello.sh file , stage and commit:
-<git add hello.sh>
+git add lib/greet.sh - stage changes made on the file
 
-<git commit -am "added greet function>
+git commmit -m "Add greet function" - commit chnages 
 
-(iv)update Makefile, commit : 
-<git commit -am "Update Makefilfor greetbranch">
+# update hello.sh file , stage and commit
 
-(v) compare branches:
-to switch between branches.
+git add hello.sh - stage changes 
 
-<git switch >
+git commit -am "added greet function" - commit changes 
 
-<git diff master greet -- Makefile lib/hello.sh lib/greeter.sh >
+# update Makefile & commit
+
+git commit -am "Update Makefilfor greetbranch"
+
+# compare branches
+
+git switch master
+
+# differences between makefile , hello.sh & greeter.sh
+
+git diff master greet -- Makefile lib/hello.sh lib/greeter.sh 
 
 # README & Commit Tree
-<echo "This is the Hello World example from the git project." > README.md>
 
-<git add README.md>
+echo "This is the Hello World example from the git project." > README.md
 
-<git commit -m "Add README.md to master">
+git add README.md
 
-(ii) Example of tree :
+git commit -m "Add README.md to master"
+
+Example of tree
+
 *---*---* master
      \
       *---*---* greet
 
-<git log --oneline --all --graph>
+git log --oneline --all --graph
 
 ## Conflicts, merging and rebasing
-<git checkout greet> get into greet 
 
-<git merge master> merge when in greet branch
+git checkout greet - get into greet 
 
-<git checkout master> to get to master
-# edit hello.sh
-<git add lib/hello.sh>
+git merge master - merge when in greet branch
 
-<git commit -m "Interactive hello">
+git checkout master -  to get to master
 
-<git switch greet>
+edit hello.sh
 
-<git merge master> 
+git add lib/hello.sh - stage changes made to hello.sh
 
-(iii) Resolving conflicts :
+git commit -m "Interactive hello" - commit changes 
 
-manually acceppted incoming changes .
+git switch greet - get into greet
 
-staged changes ;
-<git add lib/hello.sh>
+git merge master - try to merge master but a conflict occurs
 
-<git rebase --continue> to rebase and update refs/heads
+# Resolving conflicts 
 
+manually acceppted incoming changes on the vs code text editor
 
-<git merge greet>
+# staged changes
 
-Explanation
+git add lib/hello.sh
+
+# rebase greet
+
+git reset --hard HEAD~1
+
+git rebase main - but did not excute due to another conflict i had
+
+git rebase --continue to rebase and update refs/heads
+
+# merge
+
+git switch master
+
+git merge greet
+
+# Explanation
 
 Fast-forward: branch pointer moves forward
 
@@ -318,84 +386,85 @@ Rebase: rewrites history, linearizes commits.
 
 ## Local and remote repositories
 
-<git clone hello cloned_hello>
+git clone hello cloned_hello
 
-cd cloned_hello the run the command bellow.
+# cd cloned_hello the run the command bellow.
 
-<git log>
+git log
 
-Displaying name of the remote reporitory and providing more info.
+# Displaying name of the remote reporitory and providing more info.
 
-<git remote -v>
+git remote -v
 
-Listing all remote and local branches.
+# Listing all remote and local branches.
 
-<git branch -a>
+git branch -a
 
-updating and committing changes on the original repository.
+# updating and committing changes on the original repository.
 
-<git commit -am "Added clause for change">
+git commit -am "Added clause for change"
 
 # Fetching 
 
 cd cloned_hello
  
-<git fetch>
+git fetch
 
-<git log --oneline --all>
+git log --oneline --all
  
-<git merge origin master>
+git merge origin master
 
 # single equivilant
-<git pull>
 
-Adding a local branch to track the remote branch.
+git pull
 
-<git checkout -b greet origin/greet >
+# Adding a local branch to track the remote branch.
 
-Adding a remote to the Git repository and pushing branches to the remote.
+git checkout -b greet origin/greet 
+
+# Adding a remote to the Git repository and pushing branches to the remote.
 
 cd cd cloned_hello
 
-<git remote add local /home/aloduor/work/hello
->
+git remote add local /home/aloduor/work/hello
 
-<git push -u origin master>
 
-<git push -u origin greet>
+git push -u origin master
+
+git push -u origin greet
 
 ## Bare repositories
 
-A Bare repository  in Git isa repository that contains all the projects and metadata for example the .git folder but no actual project folders and files to edit.
+A Bare repository  in Git is a repository that contains all the projects and metadata for example the .git folder but no actual project folders and files to edit.
 
-(i) Creating a bare repository :
+(i) Creating a bare repository 
 
-<git clone --bare hello hello.git >
+git clone --bare hello hello.git 
 
-(ii) Add remote & push:
+(ii) Add remote & push
 
 cd hello
 
-<git remote add shared ../hello.git>
+git remote add shared ../hello.git
 
 # to confirm run 
 
-<git remote  -v>
+git remote  -v
 
 # editing readme file
 
-<git add README.md>
+git add README.md
 
-<git commit -m "new changes">
+git commit -m "new changes"
 
-<git push shared master greet>
+git push shared master greet
 
 cd ../
 
 # cd clone_hello 
 
-<git remote add shared ../hello.git>
+git remote add shared ../hello.git
 
-<git checkout master>
+git checkout master
 
-<git pull shared master>
+git pull shared master
